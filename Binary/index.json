@@ -1,0 +1,15 @@
+{
+	launcher{
+		folamc{
+			0.1.0{
+				ANDROID=Binary/APKS/0.1.0/folamc.apk
+				WINDOWS_UPDATE=Binary/WINDOWS/0.1.0/Update/folamc.msi
+				WINDOWS=Binary/WINDOWS/0.1.0/folamc.msi
+				LINUX_UPDATE=Binary/LINUX/0.1.0/Update/folamc.zip
+				LINUX=Binary/LINUX/0.1.0/folamc.zip
+				MACOS_UPDATE=Binary/MACOS/0.1.0/Update/folamc.dmg
+				MACOS=Binary/MACOS/0.1.0/folamc.dmg
+			}
+		}
+	}
+}
