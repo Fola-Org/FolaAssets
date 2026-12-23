@@ -17,6 +17,12 @@
 				mac_aarch64{
 						Binary/MAC_ARM/<VERSIONID>/folamc.dmg
 				}
+                Android_ARMv7{
+                        Binary/ANDROIDv7/<VERSIONID>/folamc.apk
+                }
+                Android_ARM{
+                        Binary/ANDROID_ARM/<VERSIONID>/folamc.apk
+                }
 			}
 		}
 	}
