@@ -1,16 +1,17 @@
 {
 	launcher{
 		folamc{
-			1{
-				VERSION_STR=0.1.0
-				DATE_ADDED=23/12/2026
-				ANDROID=Binary/APKS/1/folamc.apk
-				WINDOWS_UPDATE=Binary/WINDOWS/1/Update/folamc.zip
-				WINDOWS=Binary/WINDOWS/1/folamc.zip
-				LINUX_UPDATE=Binary/LINUX/1/Update/folamc.zip
-				LINUX=Binary/LINUX/1/folamc.zip
-				MACOS_UPDATE=Binary/MACOS/1/Update/folamc.dmg
-				MACOS=Binary/MACOS/1/folamc.dmg
+			release{
+					1{
+						VERSION_STR=0.1.0
+						DATE_ADDED=24/12/2026
+					}
+			}
+			beta{
+					1{
+						VERSION_STR=0.1.0
+						DATE_ADDED=24/12/2026
+					}
 			}
 		}
 	}
