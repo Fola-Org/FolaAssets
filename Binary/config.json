@@ -2,27 +2,52 @@
 	launcher{
 		folamc{
 			config{
-				windows_universal{
-									Binary/WINDOWS_UNIVERSAL/<VERSIONID>/folamc.zip
+				release{
+					windows_universal{
+										Binary/Release/WINDOWS_UNIVERSAL/<VERSIONID>/folamc.zip
+					}
+					windows_arm{
+										Binary/Release/WINDOWS_ARM/<VERSIONID>/folamc.zip
+					}
+					linux_universal{
+										Binary/Release/LINUX_UNIVERSAL/<VERSIONID>/folamc.zip
+					}
+					linux_arm{
+										Binary/Release/LINUX_ARM/<VERSIONID>/folamc.zip
+					}
+					mac_aarch64{
+										Binary/Release/MAC_ARM/<VERSIONID>/folamc.dmg
+					}
+					Android_ARMv7{
+										Binary/Release/ANDROIDv7/<VERSIONID>/folamc.apk
+					}
+					Android_ARM{
+										Binary/Release/ANDROID_ARM/<VERSIONID>/folamc.apk
+					}
 				}
-				windows_arm{
-									Binary/WINDOWS_ARM/<VERSIONID>/folamc.zip
+				beta{
+					windows_universal{
+										Binary/Beta/WINDOWS_UNIVERSAL/<VERSIONID>/folamc.zip
+					}
+					windows_arm{
+										Binary/Beta/WINDOWS_ARM/<VERSIONID>/folamc.zip
+					}
+					linux_universal{
+										Binary/Beta/LINUX_UNIVERSAL/<VERSIONID>/folamc.zip
+					}
+					linux_arm{
+										Binary/Beta/LINUX_ARM/<VERSIONID>/folamc.zip
+					}
+					mac_aarch64{
+										Binary/Beta/MAC_ARM/<VERSIONID>/folamc.dmg
+					}
+					Android_ARMv7{
+										Binary/Beta/ANDROIDv7/<VERSIONID>/folamc.apk
+					}
+					Android_ARM{
+										Binary/Beta/ANDROID_ARM/<VERSIONID>/folamc.apk
+					}
 				}
-				linux_universal{
-									Binary/LINUX_UNIVERSAL/<VERSIONID>/folamc.zip
-				}
-				linux_arm{
-									Binary/LINUX_ARM/<VERSIONID>/folamc.zip
-				}
-				mac_aarch64{
-									Binary/MAC_ARM/<VERSIONID>/folamc.dmg
-				}
-                Android_ARMv7{
-                        			Binary/ANDROIDv7/<VERSIONID>/folamc.apk
-        		}
-        		Android_ARM{
-                			        Binary/ANDROID_ARM/<VERSIONID>/folamc.apk
-		   		}
 			}
 		}
 	}
