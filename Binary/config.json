@@ -1,0 +1,29 @@
+{
+	launcher{
+		folamc{
+			config{
+				windows_intel{
+						Binary/WINDOWS_INTEL/<VERSIONID>/folamc.zip
+				}
+				windows_amd{
+						Binary/WINDOWS_AMD/<VERSIONID>/folamc.zip
+				}
+				linux_intel{
+						Binary/LINUX_INTEL/<VERSIONID>/folamc.zip
+				}
+				linux_amd{
+						Binary/LINUX_AMD/<VERSIONID>/folamc.zip
+				}
+				mac_aarch64{
+						Binary/MAC_ARM/<VERSIONID>/folamc.dmg
+				}
+                Android_ARMv7{
+                        Binary/ANDROIDv7/<VERSIONID>/folamc.apk
+                }
+                Android_ARM{
+                        Binary/ANDROID_ARM/<VERSIONID>/folamc.apk
+                }
+			}
+		}
+	}
+}
