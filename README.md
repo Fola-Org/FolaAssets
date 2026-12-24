@@ -42,6 +42,28 @@ or `b<N>` (beta) tag, attach this platform's assets, and mark betas as
 pre-release. Move a beta to stable by publishing the same payload as a
 new full release with the next `r<N>` tag.
 
+## Drafts from the FolaMC Build workflow
+
+FolaMC's **Build** workflow can hand its finished payloads over as a
+**draft release on this repo** — dispatch it with the
+`release_draft` checkbox ticked (plus the legs to build). The draft it
+creates is deliberately **untagged**: no Git tag exists yet, and drafts
+are invisible to every install (the launcher updater only reads
+published releases). Publishing it is a human's job:
+
+1. open **Releases** here and find the draft (named "FolaMC draft —
+   build run #<N>"), already carrying the run's assets,
+2. **set the tag** to the next `r<N>` (stable) or `b<N>` (beta) id,
+3. pick **full release or pre-release** — the `prerelease` flag is what
+   the updater reads as the channel,
+4. write the notes and click **Publish release** — GitHub creates the
+   Git tag and makes everything public in that one click.
+
+The workflow never picks a tag and never publishes anything; it only
+uploads the payloads for review. Cross-repo access works through the
+`RELEASE_TOKEN` secret on FolaMC (a fine-grained PAT with Contents
+read-and-write on this repository).
+
 ## The release index system (legacy)
 
 The three-file `Binary/` system below predates the release page; the
