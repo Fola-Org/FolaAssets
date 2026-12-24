@@ -1,12 +1,6 @@
 {
 	launcher{
 		folamc{
-			release{
-					1{
-						VERSION_STR=0.1.0
-						DATE_ADDED=24/12/2026
-					}
-			}
 			beta{
 					1{
 						VERSION_STR=0.1.0
