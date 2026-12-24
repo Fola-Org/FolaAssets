@@ -2,9 +2,53 @@
 <img width="640" alt="Fola Banner" src="https://github.com/Fola-Org/FolaMC/blob/main/assets/fola_pink_nobg.png?raw=true" />
 An Assets place for FolaMC Launcher
 
-## The release index system
+## The release page system — how FolaMC detects updates
 
-Three files inside the **`Binary/`** folder drive every FolaMC install
+The update source is **GitHub's own release page**
+(<https://github.com/Fola-Org/FolaAssets/releases>) — not any file in
+the repo. A release page never loses a version: every published build
+is a release whose tag doubles as its version id, and GitHub dates and
+hosts the artifacts itself.
+
+- **Full release → the Release (main) channel.** GitHub's `prerelease`
+  flag left OFF. This is what every install reads by default.
+- **Pre-release → the Beta channel.** `prerelease` turned ON. This is
+  what the launcher serves ONLY after the user flips the update channel
+  to beta (the "Get Beta Release" switch, or the installer wizard's
+  Release/Beta target selector).
+- **Tags are the ids**: `r1` = release id 1, `b1` = beta id 1. The
+  letter flavors the channel, the NUMBER is the id the launcher compares
+  against its build `VERID` — a higher number than the running build
+  means an update exists. Both channels count separately: `r2` and `b2`
+  can coexist.
+- **Artifacts are the release's assets**, one per platform target,
+  named `folamc-<platform>.<ext>`:
+
+  | Asset | Platform |
+  | --- | --- |
+  | `folamc-windows-universal.zip` | Windows x86 (universal build) |
+  | `folamc-windows-arm.zip` | Windows on Arm |
+  | `folamc-linux-universal.zip` | Linux x86 (universal build) |
+  | `folamc-linux-arm.zip` | Linux ARM64 |
+  | `folamc-mac.dmg` | macOS Apple Silicon |
+  | `folamc-android-armv7.apk` | Android 32-bit (armeabi-v7a) |
+  | `folamc-android-arm.apk` | Android 64-bit (arm64-v8a) |
+
+  Each asset is the clean release payload only — no `bin/` staging
+  folder ships inside it.
+
+To publish a version: create the release with the next `r<N>` (stable)
+or `b<N>` (beta) tag, attach this platform's assets, and mark betas as
+pre-release. Move a beta to stable by publishing the same payload as a
+new full release with the next `r<N>` tag.
+
+## The release index system (legacy)
+
+The three-file `Binary/` system below predates the release page; the
+current launcher and installer read the release page only. It is kept
+here for reference.
+
+Three files inside the **`Binary/`** folder drove every FolaMC install
 and update — the same folder the artifacts they point at live in. All
 are hand-written in the same loose brace format the launcher parses
 with a small stack reader (bare keys, `KEY=VALUE` leaves) — no strict
@@ -104,7 +148,7 @@ launcher{
 
 ### The `Binary/` folder
 
-Everything the launcher reads lives here: the three files above
+Everything the OLD system read lived here: the three files above
 (`Binary/config.json`, `Binary/index_release.json`,
 `Binary/index_beta.json`) and the artifacts themselves — one channel
 folder per line, `Binary/Release/` and `Binary/Beta/`, each holding
