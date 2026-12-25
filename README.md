@@ -11,11 +11,14 @@ is a release whose tag doubles as its version id, and GitHub dates and
 hosts the artifacts itself.
 
 - **Full release → the Release (main) channel.** GitHub's `prerelease`
-  flag left OFF. This is what every install reads by default.
+  flag left OFF. This is what every RELEASE build reads by default.
 - **Pre-release → the Beta channel.** `prerelease` turned ON. This is
-  what the launcher serves ONLY after the user flips the update channel
-  to beta (the "Get Beta Release" switch, or the installer wizard's
-  Release/Beta target selector).
+  what every BETA build reads by default — the build's own channel is
+  the floor, so a Beta launcher checks Beta (and hands its updater the
+  Beta channel) whatever the switch says, and a Release build joins it
+  by flipping the update channel to beta (the "Get Beta Release"
+  switch, or the installer wizard's Release/Beta target selector —
+  which itself opens on the detected install's channel).
 - **Tags are the ids**: `r1` = release id 1, `b1` = beta id 1. The
   letter flavors the channel, the NUMBER is the id the launcher compares
   against its build `VERID` — a higher number than the running build
@@ -144,9 +147,12 @@ launcher{
 
 ### `index_beta.json` — the Beta channel's versions
 
-The preview line, read ONLY after the user flips the update channel to
-beta (the launcher's "Get Beta Release" switch, or the installer
-wizard's Release/Beta target selector). Same shape, under `beta`:
+The preview line: what every BETA build reads by default (the build's
+own channel is the floor — a Beta launcher checks Beta whatever the
+switch says), and what a RELEASE build reads after flipping the update
+channel to beta (the launcher's "Get Beta Release" switch, or the
+installer wizard's Release/Beta target selector). Same shape, under
+`beta`:
 
 ```text
 launcher{
