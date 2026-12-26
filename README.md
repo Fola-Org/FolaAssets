@@ -2,30 +2,36 @@
 <img width="640" alt="Fola Banner" src="https://github.com/Fola-Org/FolaMC/blob/main/assets/fola_pink_nobg.png?raw=true" />
 An Assets place for FolaMC Launcher
 
-## The release page system — how FolaMC detects updates
+## The two release pages — how FolaMC finds updates
 
-The update source is **GitHub's own release page**
-(<https://github.com/Fola-Org/FolaAssets/releases>) — not any file in
-the repo. A release page never loses a version: every published build
-is a release whose tag doubles as its version id, and GitHub dates and
-hosts the artifacts itself.
+The update source is **GitHub's own release page** of a channel's repo —
+not any file in the repo. A release page never loses a version: every
+published build is a release whose tag doubles as its version id, and
+GitHub dates and hosts the artifacts itself.
 
-- **Full release → the Release (main) channel.** GitHub's `prerelease`
-  flag left OFF. This is what every RELEASE build reads by default.
-- **Pre-release → the Beta channel.** `prerelease` turned ON. This is
-  what every BETA build reads by default — the build's own channel is
-  the floor, so a Beta launcher checks Beta (and hands its updater the
-  Beta channel) whatever the switch says, and a Release build joins it
-  by flipping the update channel to beta (the "Get Beta Release"
-  switch, or the installer wizard's Release/Beta target selector —
-  which itself opens on the detected install's channel).
-- **Tags are the ids**: `r1` = release id 1, `b1` = beta id 1. The
-  letter flavors the channel, the NUMBER is the id the launcher compares
+**The repo is the channel.** FolaMC reads exactly one release page, chosen
+by the channel it runs on, and both pages serve **full releases only** —
+a pre-release or a draft is never offered as an update.
+
+| Channel | Release page | Who reads it |
+| --- | --- | --- |
+| **Release** | `Fola-Org/FolaAssets` — <https://github.com/Fola-Org/FolaAssets/releases> | every Release build by default |
+| **Beta** | `Fola-Org/FolaAssets-BETA` — <https://github.com/Fola-Org/FolaAssets-BETA/releases> | every Beta build (the build's own channel is the floor), and a Release build after flipping the "Get Beta Release" switch on |
+
+- A **Release** build reads this repository. A **Beta** build (its version
+  string carries the `beta` word) reads [FolaAssets-BETA](https://github.com/Fola-Org/FolaAssets-BETA)
+  whatever the switch says, and hands its updater the Beta channel. A
+  Release build joins Beta by flipping the update channel to Beta (the
+  launcher's "Get Beta Release" switch, or the installer wizard's
+  Release/Beta target selector — which itself opens on the detected
+  install's channel).
+- **Tags are the ids**: `r1` = release id 1, `b1` = beta id 1. The letter
+  only names the channel; the NUMBER is the id the launcher compares
   against its build `VERID` — a higher number than the running build
-  means an update exists. Both channels count separately: `r2` and `b2`
-  can coexist.
-- **Artifacts are the release's assets**, one per platform target,
-  named `folamc-<platform>.<ext>`:
+  means an update exists. Each channel counts on its own repo, so `r4`
+  here and `b4` on FolaAssets-BETA can coexist.
+- **Artifacts are the release's assets**, one per platform target, named
+  `folamc-<platform>.<ext>`:
 
   | Asset | Platform |
   | --- | --- |
@@ -37,54 +43,83 @@ hosts the artifacts itself.
   | `folamc-android-armv7.apk` | Android 32-bit (armeabi-v7a) |
   | `folamc-android-arm.apk` | Android 64-bit (arm64-v8a) |
 
-  Each asset is the clean release payload only — no `bin/` staging
-  folder ships inside it.
+  Each asset is the clean release payload only — no `bin/` staging folder
+  ships inside it.
 
-To publish a version: create the release with the next `r<N>` (stable)
-or `b<N>` (beta) tag, attach this platform's assets, and mark betas as
-pre-release. Move a beta to stable by publishing the same payload as a
-new full release with the next `r<N>` tag.
+To publish a version on the **Release** channel: create the release here
+with the next `r<N>` tag, attach this platform's assets, leave it a **full
+release** (do not tick "Set as a pre-release"), and publish. The FolaMC
+Build workflow's log prints the last published pair of each channel before
+a build, so the next free id is always visible there.
+
+## Beta lives in FolaAssets-BETA
+
+Beta builds are published as **ordinary releases** on
+[FolaAssets-BETA](https://github.com/Fola-Org/FolaAssets-BETA) with
+`b<N>` tags — never as pre-releases here. This keeps the two lines
+apart: a Release install reads this repo and can never see a Beta, and a
+Beta install reads FolaAssets-BETA.
+
+Before the move, the Beta line (`b1`, `b2`, `b3`) was published on this
+repo as pre-releases. The launcher no longer serves pre-releases on
+either repo, so those releases are retired: they stay here for the record,
+their files are not offered as updates, and their ids stay taken — the
+next Beta id continues after `b3` on FolaAssets-BETA.
+
+To move a Beta to the stable line: publish the same payload here as a new
+**full release** with the next `r<N>` tag.
 
 ## Drafts from the FolaMC Build workflow
 
 FolaMC's **Build** workflow can hand its finished payloads over as a
-**draft release on this repo** — dispatch it with the
-`release_draft` checkbox ticked (plus the legs to build). The draft it
-creates is deliberately **untagged**: no Git tag exists yet, and drafts
-are invisible to every install (the launcher updater only reads
-published releases). Publishing it is a human's job:
+**draft release** — dispatch it with the `release_draft` checkbox ticked
+(plus the legs to build). The draft lands on the repo of the dispatch's
+channel:
 
-1. open **Releases** here and find the draft (named "FolaMC draft —
-   build run #<N>"), already carrying the run's assets,
-2. **set the tag** to the next `r<N>` (stable) or `b<N>` (beta) id,
-3. pick **full release or pre-release** — the `prerelease` flag is what
-   the updater reads as the channel,
-4. write the notes and click **Publish release** — GitHub creates the
-   Git tag and makes everything public in that one click.
+| Dispatch channel | The draft is created on |
+| --- | --- |
+| Release | this repository (`Fola-Org/FolaAssets`) |
+| Beta | `Fola-Org/FolaAssets-BETA` |
+
+The draft is deliberately **untagged** and is an **ordinary release, not
+a pre-release**: no Git tag exists yet, and drafts are invisible to every
+install (the launcher updater only reads published releases). Publishing
+it is a human's job:
+
+1. open **Releases** on this repository and find the draft (named
+   "FolaMC Release draft — v<version> id <N> (run #<N>)"), already
+   carrying the run's assets,
+2. **set the tag** to the next `r<N>` id (the `N` the run printed as its
+   VersionID),
+3. **leave "Set as a pre-release" unticked** — a pre-release is never
+   offered as an update,
+4. write the notes and click **Publish release** — GitHub creates the Git
+   tag and makes everything public in that one click.
 
 The workflow never picks a tag and never publishes anything; it only
-uploads the payloads for review. Cross-repo access works through the
-`RELEASE_TOKEN` secret on FolaMC (a fine-grained PAT with Contents
-read-and-write on this repository).
+uploads the payloads for review, and it fails before building when the
+entered VersionID is not newer than this repo's last full release.
+Cross-repo access works through the `RELEASE_TOKEN` secret on FolaMC — a
+fine-grained PAT (Resource owner `Fola-Org`, Repository access:
+**FolaAssets and FolaAssets-BETA**, Permissions: Contents read and write).
 
 ## The release index system (legacy)
 
-The three-file `Binary/` system below predates the release page; the
-current launcher and installer read the release page only. It is kept
-here for reference.
+The three-file `Binary/` system below predates the release pages. No
+current launcher, updater or installer reads it, and the files are no
+longer stored in this repository; the text is kept for reference only.
 
 Three files inside the **`Binary/`** folder drove every FolaMC install
-and update — the same folder the artifacts they point at live in. All
-are hand-written in the same loose brace format the launcher parses
-with a small stack reader (bare keys, `KEY=VALUE` leaves) — no strict
-JSON.
+and update — the same folder the artifacts they pointed at lived in. All
+were hand-written in the same loose brace format the launcher parsed with
+a small stack reader (bare keys, `KEY=VALUE` leaves) — no strict JSON.
 
-### `config.json` — maps everything, per channel
+### `config.json` — mapped everything, per channel
 
 The per-platform artifact templates, split into a `release` and a
-`beta` block. Each block carries one key per target; the value is the
+`beta` block. Each block carried one key per target; the value was the
 repo-relative path of that platform's artifact, with `<VERSIONID>`
-where the version's track number goes:
+where the version's track number went:
 
 ```text
 launcher{
@@ -113,27 +148,27 @@ launcher{
 }
 ```
 
-- The installers/updater pick the BLOCK by the user's update channel
+- The installers/updater picked the BLOCK by the user's update channel
   (release unless they opted into beta) and the KEY inside it by build
   tag (`universal` / `arm64`, exported per CI leg as `FOLAMC_ARCH_TAG`),
-  matching case-insensitively. Untagged local builds resolve by their
-  own target architecture — the universal artifact is the x86 flavor,
-  there is no per-tuning split anymore.
-- `<VERSIONID>` is replaced with the release's track number from the
+  matching case-insensitively. Untagged local builds resolved by their
+  own target architecture — the universal artifact was the x86 flavor,
+  there was no per-tuning split anymore.
+- `<VERSIONID>` was replaced with the release's track number from the
   channel's index file (track `1` →
   `Binary/Release/WINDOWS_UNIVERSAL/1/folamc.zip`-style folder). One
-  artifact per platform and channel serves BOTH fresh installs and
+  artifact per platform and channel served BOTH fresh installs and
   in-place updates.
-- The launcher fetches the file exactly as it is named here
-  (`config.json`); the capital-C `Config.json` spelling is accepted as
-  a fallback, since raw.githubusercontent paths are case-sensitive.
+- The launcher fetched the file exactly as it was named here
+  (`config.json`); the capital-C `Config.json` spelling was accepted as a
+  fallback, since raw.githubusercontent paths are case-sensitive.
 
 ### `index_release.json` — the Release channel's versions
 
-The stable line, the channel every install reads by default. Inside
-`launcher > folamc > release`, every entry is a numbered track whose
-leaves are the display version and the release date — no artifact
-paths live here:
+The stable line, the channel every install read by default. Inside
+`launcher > folamc > release`, every entry was a numbered track whose
+leaves were the display version and the release date — no artifact paths
+lived here:
 
 ```text
 launcher{
@@ -147,12 +182,7 @@ launcher{
 
 ### `index_beta.json` — the Beta channel's versions
 
-The preview line: what every BETA build reads by default (the build's
-own channel is the floor — a Beta launcher checks Beta whatever the
-switch says), and what a RELEASE build reads after flipping the update
-channel to beta (the launcher's "Get Beta Release" switch, or the
-installer wizard's Release/Beta target selector). Same shape, under
-`beta`:
+The preview line, in the same shape under `beta`:
 
 ```text
 launcher{
@@ -164,24 +194,24 @@ launcher{
 }
 ```
 
-- The **track number** (`1`, `2`, `3`…) is the only ordering/comparison
-  input — a higher track than the build's `VERID` means an update
-  exists. `VERSION_STR` is the display label only; `DATE_ADDED` is
+- The **track number** (`1`, `2`, `3`…) was the only ordering/comparison
+  input — a higher track than the build's `VERID` meant an update
+  existed. `VERSION_STR` was the display label only; `DATE_ADDED` was
   display-only.
-- A stable install can never see a beta track: it polls
-  `index_release.json`, and beta publishes only through
-  `index_beta.json`. Bumping a track number is what marks a release;
-  move a version from beta to release by adding it under
-  `index_release.json` (and removing it from `index_beta.json`).
+- A stable install could never see a beta track: it polled
+  `index_release.json`, and beta published only through
+  `index_beta.json`. Bumping a track number was what marked a release; a
+  version moved from beta to release by being added under
+  `index_release.json` (and removed from `index_beta.json`).
 
 ### The `Binary/` folder
 
 Everything the OLD system read lived here: the three files above
 (`Binary/config.json`, `Binary/index_release.json`,
 `Binary/index_beta.json`) and the artifacts themselves — one channel
-folder per line, `Binary/Release/` and `Binary/Beta/`, each holding
-one artifact per platform per track — `WINDOWS_UNIVERSAL`,
-`WINDOWS_ARM`, `LINUX_UNIVERSAL`, `LINUX_ARM`, `MAC_ARM`, `ANDROIDv7`,
-`ANDROID_ARM`. Each artifact is the clean release payload only (the
-launcher's `folamc.zip` / `folamc.dmg` / `.apk`) — no `bin/` staging
-folder ships inside it.
+folder per line, `Binary/Release/` and `Binary/Beta/`, each holding one
+artifact per platform per track — `WINDOWS_UNIVERSAL`, `WINDOWS_ARM`,
+`LINUX_UNIVERSAL`, `LINUX_ARM`, `MAC_ARM`, `ANDROIDv7`, `ANDROID_ARM`.
+Each artifact was the clean release payload only (the launcher's
+`folamc.zip` / `folamc.dmg` / `.apk`) — no `bin/` staging folder shipped
+inside it.
