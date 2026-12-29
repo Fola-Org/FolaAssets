@@ -42,6 +42,8 @@ a pre-release or a draft is never offered as an update.
   | `folamc-mac.dmg` | macOS Apple Silicon |
   | `folamc-android-armv7.apk` | Android 32-bit (armeabi-v7a) |
   | `folamc-android-arm.apk` | Android 64-bit (arm64-v8a) |
+  | `patches.md` | The version's **Patch Notes** (Markdown) — what the launcher's
+  *Patch Notes* button downloads and shows; written in the FolaMC repo |
 
   Each asset is the clean release payload only — no `bin/` staging folder
   ships inside it.
@@ -126,6 +128,14 @@ it is a human's job:
    offered as an update,
 5. write the notes and click **Publish release** — GitHub creates the Git
    tag and makes everything public in that one click.
+
+The draft also carries **`patches.md`** when the FolaMC repo had that file
+at the dispatched commit: it is the version's *Patch Notes*, the text the
+launcher's update popup shows when you press **Patch Notes** on the
+version's card (the release body you write in step 5 is its *Notice*).
+Edit `patches.md` in FolaMC **before** dispatching, or replace the asset
+on the draft before publishing; a release without it simply shows "not
+published" on that button.
 
 The workflow never picks a tag and never publishes anything; it only
 uploads the payloads for review, and it fails before building when the
