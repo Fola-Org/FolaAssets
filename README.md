@@ -19,7 +19,7 @@ a pre-release or a draft is never offered as an update.
 | **Beta** | `Fola-Org/FolaAssets-BETA` — <https://github.com/Fola-Org/FolaAssets-BETA/releases> | every Beta build (the build's own channel is the floor), and a Release build after flipping the "Get Beta Release" switch on |
 
 - A **Release** build reads this repository. A **Beta** build (its version
-  string carries the `beta` word) reads [FolaAssets-BETA](https://github.com/Fola-Org/FolaAssets-BETA)
+  string carries the `Beta` word — "0.1.2 Beta 3") reads [FolaAssets-BETA](https://github.com/Fola-Org/FolaAssets-BETA)
   whatever the switch says, and hands its updater the Beta channel. A
   Release build joins Beta by flipping the update channel to Beta (the
   launcher's "Get Beta Release" switch, or the installer wizard's
@@ -51,6 +51,33 @@ with the next `r<N>` tag, attach this platform's assets, leave it a **full
 release** (do not tick "Set as a pre-release"), and publish. The FolaMC
 Build workflow's log prints the last published pair of each channel before
 a build, so the next free id is always visible there.
+
+## How a version is named
+
+The Build workflow's dispatch form composes the version string the
+binaries carry out of four fields:
+
+| Field | Example | What it is |
+| --- | --- | --- |
+| Version String | `0.1.2` | the bare dotted version — nothing else goes here |
+| VersionID | `6` | the track number; the `r<N>` / `b<N>` tag's `N` |
+| Channel | `Release` | the release page (this repo) — `Beta` drafts on FolaAssets-BETA |
+| Channel label | `1` | a number or a word that follows the channel; may be empty |
+
+The result is `<Version String> <Channel> <Channel label>`:
+
+| Channel | Label | Version string | The launcher shows |
+| --- | --- | --- | --- |
+| Release | `1` | `0.1.2 Release 1` | `v0.1.2 Release 1 (6)` |
+| Release | `Preview` | `0.1.2 Release Preview` | `v0.1.2 Release Preview (6)` |
+| Release | *(empty)* | `0.1.2` | `v0.1.2 (6)` |
+| Beta | `3` | `0.1.2 Beta 3` | `v0.1.2 Beta 3 (6)` |
+
+An unlabelled Release is the plain version, as the stable line has always
+been named. **Name the GitHub release with exactly that string** (`0.1.2
+Release 1`) — the launcher shows a release's *name* as its version, so the
+name is what users read under "Latest version". The track is shown in
+parentheses after it, `(6)`, and comes from the tag.
 
 ## Beta lives in FolaAssets-BETA
 
@@ -87,13 +114,17 @@ install (the launcher updater only reads published releases). Publishing
 it is a human's job:
 
 1. open **Releases** on this repository and find the draft (named
-   "FolaMC Release draft — v<version> id <N> (run #<N>)"), already
+   "FolaMC Release draft — v<version> id <N> (run #<N>)", the version
+   being the composed string — e.g. `v0.1.2 Release 1`), already
    carrying the run's assets,
 2. **set the tag** to the next `r<N>` id (the `N` the run printed as its
    VersionID),
-3. **leave "Set as a pre-release" unticked** — a pre-release is never
+3. **name the release** with the composed version string exactly as the
+   run printed it (`0.1.2 Release 1`) — the launcher shows a release's
+   name as its version,
+4. **leave "Set as a pre-release" unticked** — a pre-release is never
    offered as an update,
-4. write the notes and click **Publish release** — GitHub creates the Git
+5. write the notes and click **Publish release** — GitHub creates the Git
    tag and makes everything public in that one click.
 
 The workflow never picks a tag and never publishes anything; it only
